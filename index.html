@@ -710,8 +710,102 @@ html.mush #reel .reelbottom{justify-content:center}
 html.mush #reel .reelbottom small{color:var(--ink)}
 html.mush #reel .reelbottom a{display:none}
 html.mush #reel video{max-height:70svh;aspect-ratio:9/16}
+</style><style>#music>#m-jam{width:min(calc(100% - 48px),1920px,calc((100svh - var(--bar) - 22px)*1.93548));min-height:calc(100svh - var(--bar));margin:0 auto;padding:11px 0;display:grid;align-items:center;outline:none;border:none;overflow-anchor:none}
+#music .jam{--snow:#fff8e9;--lamp:#6ee6ff;--lit:var(--lamp);color:var(--snow);background:radial-gradient(ellipse at 68% 55%,#3466b6 0%,#283f8c 26%,#1d2764 53%,#161845 95%);font:700 1rem/1.2 var(--title);border-radius:3.1%/6%;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1440/744;width:100%;container-type:inline-size;box-shadow:inset 1px 3px 5px #fff3,inset 0 -4px 7px #0e093e55}
+.jam :is(button,h2,p){color:inherit;letter-spacing:normal;line-height:1.2}
+.jam button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.jam button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.jam .j-sky,.jam .j-stage,.jam .j-floor{position:absolute;inset:0;pointer-events:none}
+.jam .j-sky i{position:absolute;width:.32cqw;aspect-ratio:1;background:#fff7bf;border-radius:50%;box-shadow:0 0 .42cqw .16cqw #ffe49a85}
+.jam .j-sky i:nth-child(6n){width:1.25cqw;clip-path:polygon(50% 0,60% 35%,100% 50%,63% 61%,50% 100%,37% 61%,0 50%,38% 36%);background:white}
+.jam .j-floor{inset:65% -18% -28% 5%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 54% 22%,#6781dfab,#2a3f88ac 42%,transparent 68%);mask-image:linear-gradient(90deg,transparent 18%,black 54%,#000a)}
+.jam .j-label,.jam .j-watch,.jam .j-mute{position:absolute;display:flex;align-items:center;justify-content:center;background:linear-gradient(#fffdf7,#f9efe7);color:var(--ink);box-shadow:inset 0 2px 3px #fff,inset 0 -3px 4px #824c2a30,0 .42cqw .94cqw #06062f77;border-radius:99px;white-space:nowrap;z-index:3}
+.jam .j-label{left:6.4%;top:10%;padding:0 1.5cqw;height:2.68cqw;font-size:1.05cqw}
+.jam .j-mute{right:3.3%;top:6%;width:max(36px,3.4cqw);aspect-ratio:1}
+.jam .j-mute svg{width:47%;height:auto;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jam .j-mute[aria-pressed=true] .tr-off,.jam .j-mute[aria-pressed=false] .tr-on{display:none}
+.jam .j-lead{position:absolute;left:6.4%;top:21%;width:36%;z-index:1}
+#music .jam #jam-title{margin:0 0 1.9cqw -.25cqw;font:700 7.2cqw/.92 var(--title);color:var(--snow);letter-spacing:-.069em;-webkit-text-stroke:.13cqw;text-align:left}
+#jam-title span{color:var(--sun)}
+#music .jam .j-lead p{font:400 1.44cqw/1.63 var(--title);width:87%;color:var(--snow);margin:0;letter-spacing:0}
+.jam .j-prompt{position:absolute;top:66%;left:6.4%;z-index:2}
+.jam .j-prompt strong{display:block;color:var(--sun);font-size:1.75cqw;line-height:1.24;letter-spacing:-.02em}
+.jam .j-belt{min-height:3.15cqw;display:flex;align-items:center;gap:1.34cqw}
+.jam .j-caption,.jam .j-reset{font-weight:400;font-size:1.13cqw;color:#d0daf9}
+.jam .j-reset{padding:.65cqw 0}
+.jam .j-round{display:none;gap:.38cqw}
+.jam .j-round i{width:.74cqw;aspect-ratio:1;border-radius:50%;background:#ffffff45}
+.jam .j-round i:nth-child(3n+1):not(:first-child){margin-left:.4cqw}
+.jam .j-round .done{background:var(--sun)}
+.jam .j-round .now{background:white;box-shadow:0 0 .6cqw #a7f7ff}
+.jam[data-mode]:not([data-mode=idle]) .j-caption{display:none}
+.jam[data-mode]:not([data-mode=idle]) .j-round{display:flex}
+.jam .j-watch{gap:.66em;font-size:1.25cqw;height:3.9cqw;padding:0 1.54cqw 0 .68cqw;left:6.4%;bottom:8.7%;transition:transform .2s}
+.jam .j-watch svg{width:2.56cqw}
+.jam .j-watch time{font-size:.84em;font-weight:400}
+.jam[data-mode=end] .j-watch{background:var(--sun)}
+.jam .j-stage{left:38%;right:2.5%;top:0;bottom:0}
+.jam .j-tree{position:absolute;top:2%;left:50%;transform:translateX(-50%);height:74%;aspect-ratio:5/9;filter:drop-shadow(0 1cqw 1cqw #0e113d80)}
+#music .j-tree img,#music .j-body img{position:absolute;inset:0;width:100%;height:100%;background:transparent;pointer-events:none;user-select:none}
+.j-tree i{position:absolute;width:55%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle closest-side,white 0 7%,var(--lit) 13%,transparent 100%);mix-blend-mode:screen;opacity:.52;transition:opacity .15s}
+.j-tree i:first-of-type{top:20.27%;left:50%;width:101%;opacity:.78}
+.j-tree i:nth-of-type(2){top:39.33%;left:27.77%}
+.j-tree i:nth-of-type(3){top:51%;left:72.5%}
+.j-tree i:nth-of-type(4){top:63.46%;left:29%}
+.j-tree i:nth-of-type(5){top:74.3%;left:70.22%}
+.j-tree i.on{opacity:1;filter:drop-shadow(0 0 .86cqw var(--lit))}
+.j-tree i.on:before{content:'';position:absolute;inset:25%;border-radius:50%;background:radial-gradient(closest-side,#fff 14%,var(--lit) 50%,transparent);box-shadow:0 0 2cqw var(--lit)}
+.j-tree i.on:after{content:'';position:absolute;inset:18%;border-radius:50%;border:.16cqw solid var(--lit);animation:j-ring 1s ease-out infinite}
+@keyframes j-ring{from{transform:scale(.44)}to{transform:scale(1.27);opacity:0}}
+.jam .j-player{pointer-events:auto;position:absolute;bottom:13%;width:33.33%;display:grid;justify-items:center;border-radius:20%;z-index:2;outline-offset:0}
+.jam .j-player:nth-child(2){left:33.33%;bottom:3.6%}
+.jam .j-player:nth-child(3){right:0}
+.j-player .j-body{display:block;position:relative;width:91%;aspect-ratio:1;transition:transform .2s;transform-origin:50% 90%;filter:drop-shadow(0 .55cqw .56cqw #1110427d)}
+.j-player:before,.j-player:after{content:'';position:absolute;bottom:10%;left:14%;width:72%;height:12%;border-radius:100%;background:radial-gradient(ellipse closest-side,#0d133dca,#20245e7d 72%,transparent)}
+.j-player:after{bottom:12%;left:19%;width:62%;height:9%;border:.15cqw solid var(--clr);background:none;box-shadow:0 0 .92cqw var(--clr),inset 0 0 .92cqw var(--clr);z-index:-1;opacity:.27}
+.j-player[aria-pressed=true]:after,.j-player.turn:after{opacity:1}
+.j-player .j-tag{display:block;margin-top:.35cqw;font-size:1.35cqw;letter-spacing:-.02em;line-height:1.36}
+.j-player[aria-pressed=true] .j-tag,.j-player.turn .j-tag{color:var(--clr)}
+.j-player.turn .j-cap,.j-player.thump .j-cap,.jam[data-mode=end] .j-cap{filter:brightness(1.32) drop-shadow(0 0 1.12cqw var(--clr))}
+.j-player.thump .j-cap{animation:tr-bounce .36s both}
+.j-player.turn .j-body{transform:translateY(-4%)}
+.jam[data-mode=wait] .turn .j-body:after{content:'';position:absolute;left:45%;top:-6%;width:10%;height:9%;background:var(--clr);clip-path:polygon(0 0,50% 39%,100% 0,100% 50%,50% 100%,0 50%)}
+@media(hover:hover){.j-player:hover .j-body{transform:translateY(-4%) scale(1.04)}.jam .j-watch:hover{transform:translateY(-3px)}.jam .j-reset:hover{color:white}}
+html:has(#m-jam[data-film]) #mc-view[open]{background:#10163fd9;backdrop-filter:blur(16px)}
+html:has(#m-jam[data-film]) #mc-movie{border-radius:2.6vh;animation:j-live .4s ease-out}
+@keyframes j-live{from{opacity:.24;transform:translateX(16vw) scale(.77)}}
+.j-tree i.on{mix-blend-mode:normal;background:radial-gradient(closest-side,#fff 7%,var(--lit) 20%,transparent 89%)}
+.jam .j-player:nth-child(1){left:0}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #music>#m-jam{width:min(calc(100% - 24px),calc((100svh - var(--bar) - 22px)*.62))}
+ #music .jam{aspect-ratio:390/660;border-radius:7%/4%;max-height:calc(100svh - var(--bar) - 22px)}
+ .jam .j-label{top:4%;left:5.5%;height:7.8cqw;padding:0 3.6cqw;font-size:3.4cqw}
+ .jam .j-mute{top:3.6%;right:5%;width:9.6cqw}
+ .jam .j-lead{top:12%;left:0;width:100%}
+ #music .jam #jam-title{font-size:10.7cqw;line-height:1;text-align:center;margin:0 0 2.1cqw}
+ #music .jam #jam-title br{display:none}
+ #music .jam .j-lead p{font-size:3.62cqw;text-align:center;width:92%;margin:0 auto;line-height:1.46;text-wrap:balance}
+ .jam .j-stage{left:2%;right:2%;top:27.8%;bottom:21.8%}
+ .jam .j-tree{height:79%;top:0}
+ .jam .j-floor{inset:60% -30% 1%;mask-image:none}
+ .jam .j-player{bottom:8%}
+ .jam .j-player:nth-child(2){bottom:0}
+ .j-player .j-body{width:100%}
+ .j-player .j-tag{font-size:3.65cqw;margin:0}
+ .jam .j-prompt{left:0;top:79.6%;width:100%;text-align:center}
+ .jam .j-prompt strong{font-size:4.25cqw}
+ .jam .j-belt{min-height:7.7cqw;justify-content:center;gap:3cqw}
+ .jam .j-caption,.jam .j-reset{font-size:3.28cqw}
+ .jam .j-round{gap:1.1cqw}
+ .jam .j-round i{width:1.96cqw}
+ .jam .j-watch{font-size:3.6cqw;height:10.4cqw;bottom:3.4%;padding:0 4.25cqw 0 2cqw;left:50%;transform:translateX(-50%)}
+ .jam .j-watch:hover{transform:translateX(-50%)}
+ .jam .j-watch svg{width:7cqw}
+ @keyframes j-live{from{opacity:.25;transform:scale(.85)}}
+}
+@media(prefers-reduced-motion:reduce){.jam *,.jam *:after,html:has(#m-jam[data-film]) #mc-movie{animation:none!important;transition:none!important}}
 </style></head><body><header><div class="wrap top"><a class="brand" href="#home"><svg viewBox="0 0 42 42" aria-hidden="true"><path fill="#fe5424" d="M21 2C11 2 1 14 1 21c0 4 3 5 8 5h24q8 0 8-5C41 14 31 2 21 2Z"/><path fill="currentColor" d="M10 24h22l2 10q1 6-6 6H14q-7 0-6-6Z"/><path d="M16 30v4m10-4v4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Jiaxin He</a>
-<div role="group" aria-label="Mushica · 章节 / Chapters" id="m-flow"><button type="button" aria-label="封面"><span>封面</span></button><button type="button" aria-label="手柄试玩"><span>手柄试玩</span></button><button type="button" aria-label="手柄拆解"><span>手柄拆解</span></button><button type="button" aria-label="三轮打样"><span>三轮打样</span></button><button type="button" aria-label="联调"><span>联调</span></button><strong aria-hidden="true">封面</strong></div><nav><a href="#work"><span lang="zh-CN">作品</span><span lang="en">Work</span></a><a href="#education"><span lang="zh-CN">关于我</span><span lang="en">About</span></a><a href="#explore"><span lang="zh-CN">延伸</span><span lang="en">More</span></a><a href="#cv"><span lang="zh-CN">简历</span><span lang="en">Résumé</span> ↗</a></nav>
+<div role="group" aria-label="Mushica · 章节 / Chapters" id="m-flow"><button type="button" aria-label="封面"><span>封面</span></button><button type="button" aria-label="手柄试玩"><span>手柄试玩</span></button><button type="button" aria-label="多人合奏"><span>多人合奏</span></button><button type="button" aria-label="手柄拆解"><span>手柄拆解</span></button><button type="button" aria-label="三轮打样"><span>三轮打样</span></button><button type="button" aria-label="联调"><span>联调</span></button><strong aria-hidden="true">封面</strong></div><nav><a href="#work"><span lang="zh-CN">作品</span><span lang="en">Work</span></a><a href="#education"><span lang="zh-CN">关于我</span><span lang="en">About</span></a><a href="#explore"><span lang="zh-CN">延伸</span><span lang="en">More</span></a><a href="#cv"><span lang="zh-CN">简历</span><span lang="en">Résumé</span> ↗</a></nav>
 <button id="lang" aria-label="切换语言 / Change language"><span lang="zh-CN">EN</span><span lang="en">中文</span></button></div></header><div id="playbox" role="region" aria-label="何佳馨 · 智能娱乐硬件产品经理 / Jiaxin He · Product Manager, Interactive Toys">
 <svg id="stage" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid meet" aria-labelledby="head note">
 <title id="head">Jiaxin He · Imagineer at heart. CMU ETC ’27.</title><desc id="note">我把好玩的想法，做成能上手的产品。点蘑菇、签牌或蒲公英进入项目，点玩偶切换焊接实拍。Choose the mushroom, charm or dandelion to open a project.</desc>
@@ -830,7 +924,7 @@ html.mush #reel video{max-height:70svh;aspect-ratio:9/16}
 <div class="mc-wrap"><div class="mc-grid"><div class="mc-summary"><p class="mc-text"><span>When your color lights up,</span> <span>tap your mushroom to keep</span> <span>the band in time.</span></p>
 <p class="mc-sub" lang="zh-CN">灯塔亮起你的颜色时，<br>敲一下手里的蘑菇，接上合奏的下一拍。</p>
 <dl class="mc-specs"><div><dt><span class="mc-num">01</span><span lang="zh-CN">项目类型</span><span lang="en">Type</span></dt><dd><span lang="zh-CN">三人协作体感音乐游戏</span><span lang="en">Co-op rhythm game for three</span></dd></div><div><dt><span class="mc-num">02</span><span lang="zh-CN">我的职责</span><span lang="en">My role</span></dt><dd><span lang="zh-CN">设计并制作蘑菇手柄与灯塔</span><span lang="en">Controller & tower design and fabrication</span></dd></div><div><dt><span class="mc-num">03</span><span lang="zh-CN">交互方式</span><span lang="en">Interaction</span></dt><dd><span lang="zh-CN">敲击、倾斜触发音乐与灯光</span><span lang="en">Tap or tilt for sound and light</span></dd></div><div><dt><span class="mc-num">04</span><span lang="zh-CN">原型开发</span><span lang="en">Prototyping</span></dt><dd><span lang="zh-CN">可拆卸电子核心 · 三轮打样</span><span lang="en">Removable core · 3 iterations</span></dd></div><div><dt><span class="mc-num">05</span><span lang="zh-CN">现场展出</span><span lang="en">Exhibit</span></dt><dd><span lang="zh-CN">CMU ETC 秋季展 · 2026</span><span lang="en">CMU ETC Fall Festival 2026</span></dd></div></dl>
-<div class="mc-jump" role="navigation" aria-label="项目章节 / Chapters"><button type="button" data-mc="game"><b>[01]</b><span lang="zh-CN">手柄试玩</span><span lang="en">Try the controllers</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-mc="inside"><b>[02]</b><span lang="zh-CN">手柄拆解</span><span lang="en">Inside the controller</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-mc="rounds"><b>[03]</b><span lang="zh-CN">三轮打样</span><span lang="en">Three prototype rounds</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+<div class="mc-jump" role="navigation" aria-label="项目章节 / Chapters"><button type="button" data-mc="game"><b>[01]</b><span lang="zh-CN">手柄试玩</span><span lang="en">Try the controllers</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-mc="jam"><b>[02]</b><span lang="zh-CN">多人合奏</span><span lang="en">Play together</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-mc="inside"><b>[03]</b><span lang="zh-CN">手柄拆解</span><span lang="en">Inside the controller</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-mc="rounds"><b>[04]</b><span lang="zh-CN">三轮打样</span><span lang="en">Three prototype rounds</span><svg class="mc-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L16 16M5 16H16V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 <button class="mc-art" type="button" data-mc="art" aria-label="放大场景插画 / Enlarge artwork"><img id="mc-poster" data-key="poster" width="1672" height="941" fetchpriority="high" alt="Mushica · 三位玩家手持蘑菇手柄，跟随灯塔合奏的游戏场景插画。Three players with mushroom controllers follow the light cues on a rhythm tower."></button>
 <div class="mc-strip"><button type="button" class="mc-open" data-mc="demo"><svg class="" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="currentColor"/><path d="M11 8.6V19.4L19.4 14Z" fill="#fbfaf8"/></svg><span lang="zh-CN">现场试玩</span><span lang="en">Festival playtest</span><span class="mc-length">00:12</span></button>
 <button type="button" class="mc-expand" data-mc="art" aria-label="放大封面 / Enlarge cover"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V2H9M15 2H22V9M22 15V22H15M9 22H2V15" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button>
@@ -855,6 +949,27 @@ html.mush #reel video{max-height:70svh;aspect-ratio:9/16}
  <img class="tr-stem" alt="" data-key="bobo-stem" draggable="false" width="840" height="840"><img alt="" class="tr-cap" data-key="bobo" draggable="false" width="840" height="840">
  <svg class="tr-sparks" viewBox="0 0 120 120"><path d="M12 32Q12 24 5 24Q12 24 12 16Q12 24 19 24Q12 24 12 32M104 45Q104 38 98 38Q104 38 104 31Q104 38 110 38Q104 38 104 45"/><path d="M77 14L82 7M84 18L91 15M27 17L22 11M19 35L15 33"/></svg>
  </span></span><b>Bobo</b></button></div></div></section>
+<section id="m-jam" aria-labelledby="jam-title" tabindex="-1">
+<div class="jam">
+ <div class="j-sky" aria-hidden="true"></div><div class="j-floor" aria-hidden="true"></div>
+ <span class="j-label"><span lang="zh-CN">Mushica · 多人合奏</span><span lang="en">Mushica · Ensemble</span></span>
+ <button class="j-mute" aria-pressed="true" aria-label="试玩音效 / Sound effects"></button>
+ <div class="j-lead">
+ <h2 id="jam-title">Follow <br>the light<span>.</span></h2>
+ <p><span lang="zh-CN">一人一只蘑菇。灯塔亮起谁的颜色，<br>谁就拍一下菇盖，接上大家的节奏。</span><span lang="en">Each player has a color. When the tower lights up in yours, tap your mushroom to join the beat.</span></p>
+ </div>
+ <div class="j-stage">
+  <div class="j-tree" aria-hidden="true"><img alt="" data-key="lantern" width="750" height="1350"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="j-trio" role="group" aria-label="选择或轻拍蘑菇 / Pick or tap a mushroom"></div>
+ </div>
+ <div class="j-prompt">
+  <strong role="status" aria-live="polite" aria-atomic="true"></strong>
+  <div class="j-belt"><span class="j-round" aria-hidden="true"></span><span class="j-caption"><span lang="zh-CN">简化试玩 · 另外两人自动接拍</span><span lang="en">Quick demo · Two auto players</span></span>
+  <button class="j-reset" hidden><span lang="zh-CN">↻ 重新选角</span><span lang="en">↻ Switch player</span></button></div>
+ </div>
+ <button type="button" class="j-watch" aria-controls="mc-view" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff602d"/><path d="M12 9L23 16L12 23Z" fill="#291c19"/></svg><span lang="zh-CN">看现场合奏</span><span lang="en">Watch live play</span><time>00:12</time></button>
+</div></section>
+
 <div id="m-rail"><div id="m-pin"><div id="m-frame">
 <svg id="m-art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 850" role="group" aria-label="Mushica · 手柄拆解 / Controller teardown"><defs><radialGradient id="mGlow" cx=".33" cy=".17" r=".94"><stop stop-color="#ffe898"/><stop offset="1" stop-color="#ffcd4b"/></radialGradient>
 <radialGradient id="mShadow"><stop stop-color="#733111" stop-opacity=".31"/><stop offset="1" stop-color="#733111" stop-opacity="0"/></radialGradient>
@@ -1212,7 +1327,7 @@ async function mountGallery(file){
   if(el.localName==='image')el.setAttribute('href',value);else el.src=value;
  }
 }
-for (const file of ["trio.json?v=2","gallery1.json?v=2faae37ee7", "gallery2.json?v=97a8725aa6", "gallery3.json?v=0ee3cbcb0a", "gallery4.json?v=bcf7db2f24"]) mountGallery(file).catch(()=>setTimeout(()=>mountGallery(file).catch(console.error),1200));
+for (const file of ["trio.json?v=3","gallery1.json?v=2faae37ee7", "gallery2.json?v=97a8725aa6", "gallery3.json?v=0ee3cbcb0a", "gallery4.json?v=bcf7db2f24"]) mountGallery(file).catch(()=>setTimeout(()=>mountGallery(file).catch(console.error),1200));
 
 </script>
 <script>
@@ -1553,7 +1668,7 @@ function trigger(a){
  if(a==='lang'){get('lang').click();return}
  if(a==='demo'){openMedia(true);return}
  if(a==='art'){openMedia(false);return}
- const part=a==='game'?get('mp-game'):a==='inside'?pin:article.querySelector(a==='rounds'?'.rounds':'.whole');
+ const part=a==='jam'?get('m-jam'):a==='game'?get('mp-game'):a==='inside'?pin:article.querySelector(a==='rounds'?'.rounds':'.whole');
  const top=a==='inside'?window.scrollY+rail.getBoundingClientRect().top-barSize()+.51*(rail.offsetHeight-pin.clientHeight):window.scrollY+part.getBoundingClientRect().top-barSize();
  part.setAttribute('tabindex','-1');part.focus({preventScroll:true});
  window.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
@@ -1688,6 +1803,114 @@ window.addEventListener('hashchange',stop);
   window.addEventListener('blur',relax);
   document.addEventListener('visibilitychange',relax);
  });
+;(()=>{
+ const section=one('#m-jam'),panel=one('#m-jam .jam'),q=s=>panel.querySelector(s);
+ const sky=q('.j-sky'),tree=q('.j-tree'),lamps=[...tree.querySelectorAll('i')],status=q('.j-prompt strong');
+ const mute=q('.j-mute'),filmButton=q('.j-watch'),change=q('.j-reset'),meter=q('.j-round');
+ const names=['Yoyo','Nini','Bobo'],colors=['#ffda51','#67eaff','#ff786c'];
+ let seed=19;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let n=0;n<53;n++){
+  const l=rand()*96+2,t=rand()*77+2;
+  if(l<40&&t>9)continue;
+  const el=document.createElement('i');el.style.cssText='left:'+l+'%;top:'+t+'%;opacity:'+(rand()*.58+.23);sky.appendChild(el);
+ }
+ mute.innerHTML=sound.innerHTML;
+ const muteSync=()=>mute.setAttribute('aria-pressed',sound.getAttribute('aria-pressed'));
+ new MutationObserver(muteSync).observe(sound,{attributes:true,attributeFilter:['aria-pressed']});
+ mute.addEventListener('click',()=>sound.click());muteSync();
+ const players=toys.map((t,i)=>{
+  const btn=document.createElement('button');btn.className='j-player';btn.type='button';
+  btn.style.setProperty('--clr',colors[i]);
+  const model=document.createElement('span');model.className='j-body';model.setAttribute('aria-hidden','true');
+  for(const cls of ['stem','cap']){
+   const img=t.querySelector('.tr-'+cls).cloneNode(false);img.className='j-'+cls;model.appendChild(img);
+  }
+  btn.append(model,document.createElement('span'));btn.lastChild.className='j-tag';
+  btn.addEventListener('click',()=>input(i));q('.j-trio').appendChild(btn);return btn;
+ });
+ const beads=Array.from({length:9},()=>meter.appendChild(document.createElement('i')));
+ let me=-1,step=0,order=[],beatTimer,hitTimer,mode='idle',line=[],cue=-1;
+ function text(zh,en){return isEn()?en:zh}
+ function display(){
+  panel.dataset.mode=mode;
+  change.hidden=mode==='idle';
+  status.textContent=text(...line);
+  for(let i=0;i<3;i++){
+   const b=players[i],mine=me===i;
+   b.setAttribute('aria-pressed',String(mine));
+   b.lastChild.textContent=names[i]+(mine?text(' · 你',' · You'):'');
+   b.setAttribute('aria-label',text(mode==='idle'?'选择':mine?'轻拍':'队友',mode==='idle'?'Choose ':mine?'Tap ':'Teammate ')+names[i]);
+   b.classList.toggle('turn',i===cue);
+  }
+  beads.forEach((el,i)=>el.className=i<step?'done':i===step?'now':'');
+ }
+ function set(next,zh,en){mode=next;line=[zh,en];display()}
+ function reset(){
+  clearTimeout(beatTimer);clearTimeout(hitTimer);silence();
+  me=-1;step=0;cue=-1;order=[];
+  lamps.forEach(l=>{l.classList.remove('on');l.style.removeProperty('--lit')});
+  players.forEach(b=>b.classList.remove('thump'));
+  set('idle','选一只蘑菇加入合奏','Pick a mushroom to join');
+ }
+ function start(i){
+  const a=(i+1)%3,b=(i+2)%3;
+  reset();me=i;order=[a,b,i,b,i,a,b,a,i];
+  set('ready','先看两位队友怎么接拍','Watch your two bandmates');
+  beatTimer=setTimeout(next,950);
+ }
+ function next(){
+  if(step===9){
+   cue=-1;
+   lamps.forEach((l,i)=>{l.style.setProperty('--lit',colors[i%3]);l.classList.add('on')});
+   set('end','合奏完成！看看真实现场','In sync! Watch it live');
+   return;
+  }
+  cue=order[step];
+  lamps.forEach((l,i)=>{l.style.setProperty('--lit',colors[cue]);l.classList.toggle('on',i===0||i===4-step%4)});
+  if(cue===me){
+   set('wait','轮到你了，拍一下 '+names[me],'Your turn! Tap '+names[me]);
+  }else{
+   set('auto',names[cue]+' 接拍 · 留意你的颜色',names[cue]+' plays · Watch for your color');
+   hitTimer=setTimeout(hit,370);
+  }
+ }
+ function hit(){
+  if(cue<0)return;
+  const i=cue,btn=players[i];cue=-1;
+  btn.classList.remove('thump');void btn.offsetWidth;btn.classList.add('thump');pop(i);
+  set('hit',i===me?'接住了！':names[i]+' 接拍',i===me?'Right on!':names[i]+' plays');
+  step++;display();
+  hitTimer=setTimeout(()=>{btn.classList.remove('thump');lamps.forEach(l=>l.classList.remove('on'))},445);
+  beatTimer=setTimeout(next,655);
+ }
+ function input(i){
+  unlock();
+  if(mode==='idle'||mode==='end'){start(i);return}
+  if(mode==='wait'&&i===me){hit();return}
+  if(mode==='wait')set('wait','你的蘑菇是 '+names[me]+'，拍一下它','Tap your mushroom, '+names[me]);
+  else if(mode!=='hit')set(mode,'等灯塔亮起你的颜色','Wait for your color');
+ }
+ change.addEventListener('click',()=>{reset();players[0].focus({preventScroll:true})});
+ new MutationObserver(display).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const viewer=one('#mc-view');
+ filmButton.addEventListener('click',()=>{
+  if(mode!=='idle'&&mode!=='end')reset();
+  section.setAttribute('data-film','');
+  one('#mc-front [data-mc="demo"]').click();
+ });
+ viewer.addEventListener('close',()=>section.removeAttribute('data-film'));
+ new IntersectionObserver(entries=>{
+  if(entries[entries.length-1].intersectionRatio<.17&&me!==-1&&mode!=='end')reset()
+ },{threshold:[.17]}).observe(section);
+ window.addEventListener('hashchange',reset);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&me!==-1&&mode!=='end')reset()});
+ reset();
+ if(location.hash==='#music'&&new URLSearchParams(location.search).get('play')==='trio'){
+  const jump=()=>window.scrollTo({top:window.scrollY+section.getBoundingClientRect().top-barSize(),behavior:'instant'});
+  if(document.readyState==='complete')jump();else window.addEventListener('load',jump,{once:true});
+ }
+})();
 })();
 
 </script>
@@ -1906,9 +2129,9 @@ window.addEventListener('hashchange',draw);draw();
 
 (()=>{
  const el=id=>document.getElementById(id),root=el('music'),hub=el('m-flow');
- const parts=['mc-front','mp-game','m-rail','m-rounds','m-assembly'].map(el);
+ const parts=['mc-front','mp-game','m-jam','m-rail','m-rounds','m-assembly'].map(el);
  const dots=Array.from(hub.querySelectorAll('button'));
- const labels=[['封面','手柄试玩','手柄拆解','三轮打样','联调'],['Cover','Play','Inside','Prototypes','Integration']];
+ const labels=[['封面','手柄试玩','多人合奏','手柄拆解','三轮打样','联调'],['Cover','Play','Ensemble','Inside','Prototypes','Integration']];
  let pending=false;
  function sync(){
   pending=false;if(root.hidden)return;
