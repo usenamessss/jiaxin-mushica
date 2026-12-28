@@ -655,8 +655,20 @@ body>header .brand{justify-self:start}
 @media(hover:hover){.trio .tr-toy:hover .tr-figure{transform:translateY(-6%) rotate(0) scale(1.035)}.trio .tr-toy:hover .tr-scene:before{opacity:.7;transform:scale(.82)}.trio .tr-audio:hover{transform:translateY(-2px)}}
 .trio .tr-toy.tilting .tr-figure{transform:translateY(-3%) rotate(var(--angle));transition:transform .06s linear}
 .trio .tr-toy.pressing .tr-cap{transform:translateY(3%) scale(1.05,.90);transition:transform .1s}
-.trio .tr-toy.squeezing .tr-stem{transform:scale(.73,1.03);transition:transform .15s}
-.trio .tr-toy.squeezing .tr-cap{transform:translateY(-1%) scale(1.035,1.02)}
+.trio .tr-grip{pointer-events:auto;position:absolute;inset:0;clip-path:polygon(32% 50.3%,50% 51%,68% 50.3%,70% 62%,71.8% 78%,71.3% 88%,69% 92%,65% 94.5%,59% 95.7%,50% 96%,41% 95.7%,35% 94.5%,31% 92%,28.7% 88%,28.2% 78%,30% 62%);-webkit-touch-callout:none}
+.trio .tr-toy[data-voice="nini"] .tr-stem{transform-origin:50% 74%}
+.trio .tr-toy.gripping .tr-stem{transform:scaleX(.94);transition:transform .14s}
+.trio .tr-toy.squeezing .tr-stem{transform:scale(.73,1.03);transition:transform .14s}
+.trio .tr-toy .tr-grip-cue{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .12s}
+.trio .tr-grip-cue:before,.trio .tr-grip-cue:after{content:'';position:absolute;top:71%;width:4%;height:4%;color:#fffbed;border-top:max(2px,.22cqw) solid;border-right:max(2px,.22cqw) solid;border-radius:13%;transition:transform .2s}
+.trio .tr-grip-cue:before{left:18%;transform:rotate(45deg)}
+.trio .tr-grip-cue:after{right:18%;transform:rotate(225deg)}
+.trio .tr-toy.gripping .tr-grip-cue,.trio .tr-toy.squeezing .tr-grip-cue{opacity:1}
+.trio .tr-toy.squeezing .tr-grip-cue:before{transform:translateX(170%) rotate(45deg)}
+.trio .tr-toy.squeezing .tr-grip-cue:after{transform:translateX(-170%) rotate(225deg)}
+@media(hover:hover){.trio .tr-toy:not(.tilting) .tr-grip:hover+.tr-grip-cue{opacity:1}}
+
+
 .trio .tr-toy.flashing .tr-cap,.trio .tr-toy.squeezing .tr-cap{filter:brightness(1.38) saturate(1.3) drop-shadow(0 0 1cqw var(--pop));transition:filter .045s,transform .16s}
 .trio .tr-toy.flashing .tr-figure:before,.trio .tr-toy.squeezing .tr-figure:before{opacity:.85;transition:opacity .07s}
 .trio .tr-toy.bouncing .tr-cap{animation:tr-bounce .4s both}
@@ -810,16 +822,16 @@ body>header .brand{justify-self:start}
 <div class="tr-label"><span lang="zh-CN">Mushica · 手柄试玩</span><span lang="en">Mushica · Hands-on</span></div>
 <button type="button" class="tr-audio" aria-pressed="true" aria-label="试玩音效 / Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9H7L12 5V19L7 15H3Z"/><path class="tr-on" d="M16 8.5Q19 12 16 15.5M19 5.5Q25 12 19 18.5"/><path class="tr-off" d="M16 9L22 15M22 9L16 15"/></svg></button>
 <h2 id="mp-title"><span>Tap.</span> <span>Tilt.</span> <span>Squeeze.</span></h2>
-<div class="tr-help"><div lang="zh-CN"><span>轻拍菇盖，左右拖动手柄。</span><span>长按蓝色 Nini，试试捏握。</span></div><div lang="en"><span>Tap a cap or drag to tilt. </span><span>Hold Nini to squeeze.</span></div></div>
-<div class="tr-row"><button type="button" class="tr-toy" aria-label="Yoyo · 轻拍，左右拖动倾斜 / Tap, drag to tilt" aria-keyshortcuts="Enter ArrowLeft ArrowRight">
+<div class="tr-help"><div lang="zh-CN"><span>轻拍菇盖，左右拖动手柄。</span><span>长按 Nini 的菇柄，试试捏握。</span></div><div lang="en"><span>Tap a cap or drag to tilt. </span><span>Hold Nini’s stem to squeeze.</span></div></div>
+<div class="tr-row"><button type="button" class="tr-toy" data-voice="yoyo" aria-label="Yoyo · 轻拍，左右拖动倾斜 / Tap, drag to tilt" aria-keyshortcuts="Enter ArrowLeft ArrowRight">
  <span class="tr-scene" aria-hidden="true"><span class="tr-figure">
  <img class="tr-stem" alt="" data-key="yoyo-stem" draggable="false" width="840" height="840"><img alt="" class="tr-cap" data-key="yoyo" draggable="false" width="840" height="840">
  <svg class="tr-sparks" viewBox="0 0 120 120"><path d="M12 32Q12 24 5 24Q12 24 12 16Q12 24 19 24Q12 24 12 32M104 45Q104 38 98 38Q104 38 104 31Q104 38 110 38Q104 38 104 45"/><path d="M77 14L82 7M84 18L91 15M27 17L22 11M19 35L15 33"/></svg>
- </span></span><b>Yoyo</b></button><button type="button" class="tr-toy" aria-label="Nini · 轻拍，左右拖动倾斜，长按捏握 / Tap, drag to tilt, hold to squeeze" aria-keyshortcuts="Enter ArrowLeft ArrowRight Space">
+ </span></span><b>Yoyo</b></button><button type="button" class="tr-toy" data-voice="nini" aria-label="Nini · 轻拍，左右拖动倾斜，长按菇柄捏握 / Tap, drag to tilt, hold the stem to squeeze" aria-keyshortcuts="Enter ArrowLeft ArrowRight Space">
  <span class="tr-scene" aria-hidden="true"><span class="tr-figure">
  <img class="tr-stem" alt="" data-key="nini-stem" draggable="false" width="840" height="840"><img alt="" class="tr-cap" data-key="nini" draggable="false" width="840" height="840">
  <svg class="tr-sparks" viewBox="0 0 120 120"><path d="M12 32Q12 24 5 24Q12 24 12 16Q12 24 19 24Q12 24 12 32M104 45Q104 38 98 38Q104 38 104 31Q104 38 110 38Q104 38 104 45"/><path d="M77 14L82 7M84 18L91 15M27 17L22 11M19 35L15 33"/></svg>
- </span></span><b>Nini</b></button><button type="button" class="tr-toy" aria-label="Bobo · 轻拍，左右拖动倾斜 / Tap, drag to tilt" aria-keyshortcuts="Enter ArrowLeft ArrowRight">
+ <span class="tr-grip"></span><span class="tr-grip-cue"></span></span></span><b>Nini</b></button><button type="button" class="tr-toy" data-voice="bobo" aria-label="Bobo · 轻拍，左右拖动倾斜 / Tap, drag to tilt" aria-keyshortcuts="Enter ArrowLeft ArrowRight">
  <span class="tr-scene" aria-hidden="true"><span class="tr-figure">
  <img class="tr-stem" alt="" data-key="bobo-stem" draggable="false" width="840" height="840"><img alt="" class="tr-cap" data-key="bobo" draggable="false" width="840" height="840">
  <svg class="tr-sparks" viewBox="0 0 120 120"><path d="M12 32Q12 24 5 24Q12 24 12 16Q12 24 19 24Q12 24 12 32M104 45Q104 38 98 38Q104 38 104 31Q104 38 110 38Q104 38 104 45"/><path d="M77 14L82 7M84 18L91 15M27 17L22 11M19 35L15 33"/></svg>
@@ -1169,17 +1181,19 @@ const sources=[document.querySelector('#mc-movie'),document.querySelector('#m-fi
 const clips=sources.map((el,i)=>loadClip(el,i?'hand.txt':'tower.txt').then(()=>true,()=>false));
 
 
+let trioVoices={};
 async function mountGallery(file){
  const res=await fetch(file);
  if(!res.ok)throw Error('gallery');
  const pack=await res.json();
+ if(pack.voices)trioVoices=pack.voices;
  for(const el of document.querySelectorAll('img[data-key],image[data-key]')){
   const value=pack[el.dataset.key];
   if(!value||!value.startsWith('data:image/webp;base64,'))continue;
   if(el.localName==='image')el.setAttribute('href',value);else el.src=value;
  }
 }
-for (const file of ["trio.json?v=1","gallery1.json?v=2faae37ee7", "gallery2.json?v=97a8725aa6", "gallery3.json?v=0ee3cbcb0a", "gallery4.json?v=bcf7db2f24"]) mountGallery(file).catch(()=>setTimeout(()=>mountGallery(file).catch(console.error),1200));
+for (const file of ["trio.json?v=2","gallery1.json?v=2faae37ee7", "gallery2.json?v=97a8725aa6", "gallery3.json?v=0ee3cbcb0a", "gallery4.json?v=bcf7db2f24"]) mountGallery(file).catch(()=>setTimeout(()=>mountGallery(file).catch(console.error),1200));
 
 </script>
 <script>
@@ -1538,27 +1552,59 @@ window.addEventListener('hashchange',stop);
  const stage=one('#mp-game'),toys=Array.from(stage.querySelectorAll('.tr-toy')),sound=stage.querySelector('.tr-audio'),verbs=stage.querySelectorAll('h2 span');
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  let audio;
+ const samples=new Map(),playing=new Map();
  function unlock(){
   if(sound.getAttribute('aria-pressed')!=='true')return;
-  try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
+  try{
+   audio??=new (window.AudioContext||window.webkitAudioContext)();
+   if(audio.state==='suspended'||audio.state==='interrupted')audio.resume().catch(()=>{});
+  }catch{}
  }
- function pop(index,action){
+ function sampleFor(name){
+  if(samples.has(name))return samples.get(name);
+  if(!trioVoices[name])return null;
+  // Our packer emits a canonical 44-byte header and mono 16-bit PCM.
+  const bytes=atob(trioVoices[name].split(',')[1]);
+  const wav=new DataView(Uint8Array.from(bytes,c=>c.charCodeAt(0)).buffer);
+  const clip=audio.createBuffer(1,wav.getUint32(40,true)/2,wav.getUint32(24,true));
+  const data=clip.getChannelData(0);
+  for(let j=0;j<data.length;j++)data[j]=wav.getInt16(44+2*j,true)/32768;
+  samples.set(name,clip);
+  return clip;
+ }
+ function stopVoice(name){
+  const voice=playing.get(name);if(!voice)return;
+  playing.delete(name);
+  const now=audio.currentTime;
+  voice.env.gain.cancelScheduledValues(now);
+  voice.env.gain.setTargetAtTime(0,now,.004);
+  voice.source.stop(now+.024);
+ }
+ function silence(){for(const key of playing.keys())stopVoice(key)}
+ function pop(i){
   if(!audio||sound.getAttribute('aria-pressed')!=='true')return;
-  const t=audio.currentTime,f=[360,205,540][index],duration=[.19,.28,.34][action];
-  for(const overtone of [1,2.34]){
-   const wave=audio.createOscillator(),env=audio.createGain();
-   wave.type='sine';
-   wave.frequency.setValueAtTime(f*overtone*[1.62,.78,1.26][action],t);
-   wave.frequency.exponentialRampToValueAtTime(f*overtone*(action===1?1.3:.94),t+duration*.32);
-   wave.frequency.exponentialRampToValueAtTime(f*overtone*(action===2?.47:.9),t+duration);
-   env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(overtone===1?.155:.034,t+.007);
-   env.gain.exponentialRampToValueAtTime(.0001,t+(overtone===1?duration:duration*.55));
-   wave.connect(env).connect(audio.destination);wave.start(t);wave.stop(t+duration+.01);
-  }
+  const name=toys[i].dataset.voice,clip=sampleFor(name);
+  if(!clip)return;
+  const [offset,level]={nini:[.118,1.78],bobo:[.122,1.14],yoyo:[0,2.55]}[name];
+  stopVoice(name);
+  const source=audio.createBufferSource(),env=audio.createGain();
+  source.buffer=clip;
+  const t=audio.currentTime,end=t+clip.duration-offset;
+  env.gain.setValueAtTime(0,t);
+  env.gain.linearRampToValueAtTime(level,t+.003);
+  env.gain.setValueAtTime(level,end-.006);
+  env.gain.linearRampToValueAtTime(0,end);
+  source.connect(env).connect(audio.destination);
+  source.onended=()=>{if(playing.get(name)?.source===source)playing.delete(name);source.disconnect();env.disconnect()};
+  playing.set(name,{source,env});source.start(t,offset);
  }
  sound.addEventListener('click',()=>{
-  sound.setAttribute('aria-pressed',String(sound.getAttribute('aria-pressed')!=='true'));unlock()
+  const enabled=sound.getAttribute('aria-pressed')!=='true';
+  sound.setAttribute('aria-pressed',String(enabled));
+  if(enabled)unlock();else silence();
  });
+ window.addEventListener('hashchange',silence);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
  const timings=[];
  toys.forEach((toy,i)=>{
   let finger=null,start=0,origin=0,mode='',last=0,hold,reset,kbd;
@@ -1571,27 +1617,30 @@ window.addEventListener('hashchange',stop);
    word.classList.add('hit');
    reset=setTimeout(()=>toy.classList.remove('flashing','bouncing'),470);
    timings[kind]=setTimeout(()=>word.classList.remove('hit'),520);
-   pop(i,kind);
+   pop(i);
   };
   const relax=()=>{
    clearTimeout(hold);clearTimeout(kbd);
-   toy.classList.remove('tilting','pressing','squeezing');
+   toy.classList.remove('tilting','pressing','gripping','squeezing');
    finger=null;mode='';last=0;
   };
   function squeeze(){
-   mode='squeeze';toy.classList.remove('pressing');toy.classList.add('squeezing');action(2)
+   mode='squeeze';toy.classList.remove('gripping','pressing');toy.classList.add('squeezing');action(2)
   }
   function tilt(n){
    if(mode==='squeeze')return;
-   clearTimeout(hold);mode='tilt';toy.classList.remove('pressing','bouncing');toy.classList.add('tilting');
+   clearTimeout(hold);mode='tilt';toy.classList.remove('gripping','pressing','bouncing');toy.classList.add('tilting');
    toy.style.setProperty('--angle',(quiet.matches?Math.sign(n)*6:Math.max(-29,Math.min(29,n)))+'deg');
    if(Math.abs(n)>8&&last!==Math.sign(n)){last=Math.sign(n);action(1)}
   }
   toy.addEventListener('pointerdown',e=>{
    if(e.button!==0||finger!==null)return;
    unlock();relax();finger=e.pointerId;start=e.clientX;origin=e.clientY;mode='tap';
-   toy.setPointerCapture(finger);toy.classList.remove('bouncing');toy.classList.add('pressing');
-   if(i===1)hold=setTimeout(squeeze,390);
+   toy.setPointerCapture(finger);toy.classList.remove('bouncing');
+   if(i===1&&e.target.classList.contains('tr-grip')){
+    mode='grip';toy.classList.add('gripping');
+    hold=setTimeout(()=>{if(mode==='grip')squeeze()},390);
+   }else toy.classList.add('pressing');
   });
   toy.addEventListener('pointermove',e=>{
    if(e.pointerId!==finger||mode==='squeeze')return;
@@ -1620,6 +1669,7 @@ window.addEventListener('hashchange',stop);
   document.addEventListener('visibilitychange',relax);
  });
 })();
+
 </script>
 <script>
 
