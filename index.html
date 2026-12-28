@@ -692,6 +692,24 @@ body>header .brand{justify-self:start}
  .trio .tr-scene{width:94%}
 }
 @media(prefers-reduced-motion:reduce){#mp-game .trio *,#mp-game .trio *:before{transition:none!important;animation:none!important}}
+</style><style>
+.trio .tr-film{position:absolute;top:6%;left:3.3%;display:flex;align-items:center;gap:.65em;height:max(36px,3.4cqw);font:700 clamp(14px,1.12cqw,22px)/1 var(--title);letter-spacing:-.012em;color:var(--ink);white-space:nowrap;border-radius:2em}
+.trio .tr-film svg{width:1.85em;height:1.85em;flex-shrink:0;transition:transform .16s}
+.trio .tr-film small{font-size:.85em;font-weight:400;opacity:.82;font-variant-numeric:tabular-nums}
+.trio .tr-film:focus-visible{outline:3px solid var(--milk);outline-offset:4px}
+@media(hover:hover){.trio .tr-film:hover svg{transform:scale(1.09)}}
+.trio .tr-film:active svg{transform:scale(.94)}
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5){
+ .trio .tr-film{top:4.6%;left:5%;height:10cqw;font-size:3.3cqw;gap:1.5cqw}
+ .trio .tr-film svg{height:8cqw;width:8cqw}
+ .trio .tr-film small{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+}
+html.mush #reel{width:min(90vw,42svh,460px);background:var(--milk);color:var(--ink)}
+html.mush #reel .reelhead button{background:var(--sun);color:var(--ink)}
+html.mush #reel .reelbottom{justify-content:center}
+html.mush #reel .reelbottom small{color:var(--ink)}
+html.mush #reel .reelbottom a{display:none}
+html.mush #reel video{max-height:70svh;aspect-ratio:9/16}
 </style></head><body><header><div class="wrap top"><a class="brand" href="#home"><svg viewBox="0 0 42 42" aria-hidden="true"><path fill="#fe5424" d="M21 2C11 2 1 14 1 21c0 4 3 5 8 5h24q8 0 8-5C41 14 31 2 21 2Z"/><path fill="currentColor" d="M10 24h22l2 10q1 6-6 6H14q-7 0-6-6Z"/><path d="M16 30v4m10-4v4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Jiaxin He</a>
 <div role="group" aria-label="Mushica · 章节 / Chapters" id="m-flow"><button type="button" aria-label="封面"><span>封面</span></button><button type="button" aria-label="手柄试玩"><span>手柄试玩</span></button><button type="button" aria-label="手柄拆解"><span>手柄拆解</span></button><button type="button" aria-label="三轮打样"><span>三轮打样</span></button><button type="button" aria-label="联调"><span>联调</span></button><strong aria-hidden="true">封面</strong></div><nav><a href="#work"><span lang="zh-CN">作品</span><span lang="en">Work</span></a><a href="#education"><span lang="zh-CN">关于我</span><span lang="en">About</span></a><a href="#explore"><span lang="zh-CN">延伸</span><span lang="en">More</span></a><a href="#cv"><span lang="zh-CN">简历</span><span lang="en">Résumé</span> ↗</a></nav>
 <button id="lang" aria-label="切换语言 / Change language"><span lang="zh-CN">EN</span><span lang="en">中文</span></button></div></header><div id="playbox" role="region" aria-label="何佳馨 · 智能娱乐硬件产品经理 / Jiaxin He · Product Manager, Interactive Toys">
@@ -819,6 +837,7 @@ body>header .brand{justify-self:start}
 </div></div></div></div>
 <section id="mp-game" aria-labelledby="mp-title" tabindex="-1">
 <div class="trio">
+<button type="button" class="tr-film" aria-haspopup="dialog" aria-controls="reel"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="var(--tangerine)"/><path d="M12.6 9.9Q12.6 9 13.5 9.5L23 15.45Q23.85 16 23 16.55L13.5 22.5Q12.6 23 12.6 22.1Z" fill="currentColor"/></svg><span lang="zh-CN">现场试玩</span><span lang="en">Playtest</span><small>00:09</small></button>
 <div class="tr-label"><span lang="zh-CN">Mushica · 手柄试玩</span><span lang="en">Mushica · Hands-on</span></div>
 <button type="button" class="tr-audio" aria-pressed="true" aria-label="试玩音效 / Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9H7L12 5V19L7 15H3Z"/><path class="tr-on" d="M16 8.5Q19 12 16 15.5M19 5.5Q25 12 19 18.5"/><path class="tr-off" d="M16 9L22 15M22 9L16 15"/></svg></button>
 <h2 id="mp-title"><span>Tap.</span> <span>Tilt.</span> <span>Squeeze.</span></h2>
@@ -1248,6 +1267,7 @@ async function openReel(){
  if(playing)playing.catch(()=>{clip.controls=true});
 }
 function stopReel(){clip.pause();if(reel.open)reel.close()}
+document.querySelector('.tr-film').addEventListener('click',openReel);
 reel.addEventListener('close',()=>clip.pause());
 reel.querySelector('button').addEventListener('click',stopReel);
 reel.querySelector('a').addEventListener('click',stopReel);
